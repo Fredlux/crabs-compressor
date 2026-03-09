@@ -33,12 +33,12 @@ CompressorAudioProcessorEditor::CompressorAudioProcessorEditor(CompressorAudioPr
     sidechainButton.setClickingTogglesState(true);
 
     // Add labels
-    thresholdLabel.setText("Threshold", NotificationType::dontSendNotification);
-    ratioLabel.setText("Ratio", NotificationType::dontSendNotification);
-    attackLabel.setText("Attack", NotificationType::dontSendNotification);
-    releaseLabel.setText("Release", NotificationType::dontSendNotification);
-    makeupGainLabel.setText("Makeup", NotificationType::dontSendNotification);
-    autoMakeupLabel.setText("Auto", NotificationType::dontSendNotification);
+    thresholdLabel.setText("THRESH", NotificationType::dontSendNotification);
+    ratioLabel.setText("RATIO", NotificationType::dontSendNotification);
+    attackLabel.setText("ATTACK", NotificationType::dontSendNotification);
+    releaseLabel.setText("RELEASE", NotificationType::dontSendNotification);
+    makeupGainLabel.setText("MAKEUP", NotificationType::dontSendNotification);
+    autoMakeupLabel.setText("AUTO", NotificationType::dontSendNotification);
     sidechainLabel.setText("SC", NotificationType::dontSendNotification);
 
     thresholdLabel.attachToComponent(&thresholdSlider, false);
@@ -66,65 +66,141 @@ CompressorAudioProcessorEditor::CompressorAudioProcessorEditor(CompressorAudioPr
     addAndMakeVisible(autoMakeupLabel);
     addAndMakeVisible(sidechainLabel);
 
-    setSize(900, 400);
+    setSize(960, 480);
 }
 
 CompressorAudioProcessorEditor::~CompressorAudioProcessorEditor()
 {
 }
 
+void CompressorAudioProcessorEditor::drawCrabsLogo(Graphics& g, Rectangle<float> bounds)
+{
+    // Draw a stylized crab logo
+    g.setColour(Colours::orange);
+    
+    // Crab body (hexagon-like)
+    Path body;
+    body.addEllipse(bounds.withSize(40, 30));
+    g.fillPath(body);
+    
+    // Crab claws
+    g.setColour(Colours::white);
+    g.fillRect(bounds.getX() - 10, bounds.getY() - 10, 5, 20);
+    g.fillRect(bounds.getX() + 45, bounds.getY() - 10, 5, 20);
+    
+    // Crab eyes
+    g.setColour(Colours::black);
+    g.fillEllipse(bounds.getX() + 5, bounds.getY() - 5, 4, 4);
+    g.fillEllipse(bounds.getX() + 31, bounds.getY() - 5, 4, 4);
+}
+
 void CompressorAudioProcessorEditor::paint(Graphics& g)
 {
-    // Background
-    g.fillAll(Colours::greyLevel(0.2f));
+    // Background - Dark theme with crab accent colors
+    g.fillAll(Colours::greyLevel(0.15f));
+    
+    // Top banner with Crabs Corp branding
+    Rectangle<float> banner(0, 0, getWidth(), 60);
+    g.setColour(Colours::greyLevel(0.25f));
+    g.fillRoundedRectangle(banner, 8.0f);
+    
+    // Draw Crabs Corp logo
+    drawCrabsLogo(g, banner.withX(20).withY(15));
 
-    // Meter background
-    Rectangle<float> meterRect(20, 20, 30, 360);
-    g.setColour(Colours::darkgrey);
-    g.fillRoundedRectangle(meterRect, 4.0f);
+    // Title with Crabs Corp branding
+    g.setColour(Colours::white);
+    g.setFont(32.0f);
+    g.drawText("Crabs Compressor 2026", 
+               banner.withX(80), 
+               Justification::centredLeft);
+    
+    g.setFont(14.0f);
+    g.setColour(Colours::orange);
+    g.drawText("CRABS CORP", 
+               banner.withX(80).withY(40), 
+               Justification::centredLeft);
 
-    // Meter fill based on gain reduction
+    // Meter background - premium dark metal look
+    Rectangle<float> meterRect(20, 90, 40, 350);
+    g.setColour(Colours::greyLevel(0.35f));
+    g.fillRoundedRectangle(meterRect, 6.0f);
+    
+    // Meter border
+    g.setColour(Colours::orange);
+    g.drawRoundedRectangle(meterRect, 6.0f, 2.0f);
+
+    // Meter segments (20 segments)
+    float segmentHeight = 350.0f / 20.0f;
     float gainReduction = processor.getGainReduction();
-    float meterHeight = jmax(0.0f, 360.0f * (-gainReduction / 20.0f));
-
-    g.setColour(gainReduction < 0 ? Colours::orange : Colours::green);
-    g.fillRoundedRectangle(meterRect.withBottom(meterRect.getY() + meterHeight), 4.0f);
+    
+    for (int i = 0; i < 20; ++i)
+    {
+        float segmentY = meterRect.getY() + 350.0f - ((i + 1) * segmentHeight);
+        Rectangle<float> segment(meterRect.getX() + 2, segmentY, meterRect.getWidth() - 4, segmentHeight - 2);
+        
+        // Color based on level (green to orange to red)
+        if (i < 15)
+            g.setColour(Colours::green);
+        else if (i < 18)
+            g.setColour(Colours::orange);
+        else
+            g.setColour(Colours::red);
+        
+        // Only fill segments up to the current gain reduction
+        if (gainReduction < -((20 - i) * 1.0f))
+        {
+            g.fillRoundedRectangle(segment, 3.0f);
+        }
+        else
+        {
+            // Draw empty segment outline
+            g.setColour(Colours::greyLevel(0.2f));
+            g.drawRoundedRectangle(segment, 3.0f, 1.0f);
+        }
+    }
 
     // Meter scale
     g.setColour(Colours::white);
-    g.setFont(10.0f);
-    for (int db = -20; db <= 0; db += 5)
+    g.setFont(11.0f);
+    for (int db = -20; db <= 0; db += 4)
     {
-        float y = 20 + 360.0f * (1.0f - (float)(-db) / 20.0f);
-        g.drawText(String(db) + " dB", 55, y - 6, 20, 12, Justification::left);
+        float y = meterRect.getY() + 350.0f - (20 + db) * (350.0f / 20.0f);
+        g.drawText(String(db), meterRect.getRight() + 5, y - 6, 25, 12, Justification::left);
     }
 
-    // Title
-    g.setColour(Colours::white);
-    g.setFont(24.0f);
-    g.drawText("VST Compressor", 410, 20, 240, 30, Justification::centred);
+    // Branding footer
+    Rectangle<float> footer(0, getHeight() - 20, getWidth(), 20);
+    g.setColour(Colours::greyLevel(0.2f));
+    g.fillRect(footer);
+    
+    g.setColour(Colours::orange);
+    g.setFont(10.0f);
+    g.drawText("Made with 🦀 by Crabs Corp", 
+               footer.withX(10), 
+               Justification::centredLeft);
 }
 
 void CompressorAudioProcessorEditor::resized()
 {
-    // Layout for 900x400 window
-    // Knobs arranged in two rows
-    int knobSize = 80;
-    int spacing = 20;
-
-    int startX = 50;
-    int startY = 250;
-
+    // Layout for 960x480 window
+    // Knobs arranged in two rows with Crabs Corp branding
+    
+    int knobSize = 90;
+    int spacing = 25;
+    
+    int startX = 40;
+    int startY = 200;
+    
     // First row: Threshold, Ratio, Attack
     thresholdSlider.setBounds(startX, startY - knobSize, knobSize, knobSize);
     ratioSlider.setBounds(startX + knobSize + spacing, startY - knobSize, knobSize, knobSize);
     attackSlider.setBounds(startX + 2 * (knobSize + spacing), startY - knobSize, knobSize, knobSize);
-
+    
     // Second row: Release, Makeup, AutoMakeup, Sidechain
     releaseSlider.setBounds(startX + 3 * (knobSize + spacing), startY - knobSize, knobSize, knobSize);
     makeupGainSlider.setBounds(startX + 4 * (knobSize + spacing), startY - knobSize, knobSize, knobSize);
     autoMakeupButton.setBounds(startX + 5 * (knobSize + spacing), startY - knobSize, knobSize, knobSize);
     sidechainButton.setBounds(startX + 6 * (knobSize + spacing), startY - knobSize, knobSize, knobSize);
-
-    meterBounds = Rectangle<float>(20, 20, 30, 360);
+    
+    meterBounds = Rectangle<float>(20, 90, 40, 350);
 }

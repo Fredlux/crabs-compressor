@@ -5,12 +5,12 @@ Premium VST3 Compressor
 
 ---
 
-## 🎨 Premium Interface (2026 Design)
+## 🎨 Premium 2026 Interface
 
 ```
 ╔════════════════════════════════════════════════════════════════════════════╗
 ║                                                                            ║
-║                    🦀 CRABS COMPRESSOR 2026                                ║
+║           🦀 CRABS COMPRESSOR 2026  [CRABS CORP]                          ║
 ║                                                                            ║
 ║  ┌───────┐  ┌───────┐  ┌───────┐  ┌───────┐  ┌───────┐  ┌───────┐        ║
 ║  │ THRESH│  │ RATIO │  │ ATTACK│  │RELEASE│  │MAKEUP │  │  AUTO │        ║
@@ -18,13 +18,11 @@ Premium VST3 Compressor
 ║  └───────┘  └───────┘  └───────┘  └───────┘  └───────┘  └───────┘        ║
 ║                                                                            ║
 ║  ┌───────┐  ┌──────────────────────────────────────────────────────────┐  ║
-║  │  SC   │  │                                                          │  ║
-║  │ [●]ON │  │  GAIN REDUCTION METER (20 segments, premium LED style) │  ║
-║  └───────┘  │  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │  ║
-║             │  -20   -15   -10   -5    0  (dB)                         │  ║
-║             └──────────────────────────────────────────────────────────┘  ║
+║  │  SC   │  │  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │  ║
+║  │ [●]ON │  │  -20   -15   -10   -5    0  (dB) [LED-style meter]      │  ║
+║  └───────┘  └──────────────────────────────────────────────────────────┘  ║
 ║                                                                            ║
-║                    🦀 Crabs Corp • VST3 Plugin v1.0.0                     ║
+║              🦀 Made with Crabs Corp • v1.0.0 • 2026                      ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -43,7 +41,7 @@ Premium VST3 Compressor
 ### Advanced Options
 - **Auto Make-up Gain** - Automatic gain compensation based on ratio
 - **Sidechain Filter** - High-pass filter (100Hz default) for kick-triggered compression
-- **Real-time Meter** - Premium LED-style gain reduction display
+- **Real-time LED-style Meter** - Premium gain reduction display
 - **Parameter Automation** - Full DAW automation support
 - **State Persistence** - Preserves settings across sessions
 
@@ -59,16 +57,16 @@ Premium VST3 Compressor
 
 ### macOS
 
-#### Option 1: DMG Installer
+#### Method 1: DMG Installer
 1. Download `CrabsCompressor-1.0.0.dmg`
 2. Open the disk image
 3. Drag the plugin to `/Library/Audio/Plug-Ins/VST3/`
 4. Restart Cubase
 
-#### Option 2: Manual Installation
+#### Method 2: Manual Installation
 ```bash
 # Build from source
-cd CrabsCompressor
+cd crabs-compressor
 mkdir build && cd build
 cmake ..
 cmake --build .
@@ -80,15 +78,15 @@ cp -r build/PluginBuilds/crabs_compressor_artefacts/RelWithDebInfo/crabs_compres
 
 ### Windows
 
-#### Option 1: MSI Installer
+#### Method 1: MSI Installer
 1. Run `CrabsCompressor-1.0.0.msi`
 2. Follow the installer wizard
 3. Restart Cubase
 
-#### Option 2: Manual Installation
+#### Method 2: Manual Installation
 ```powershell
 # Build from source
-cd CrabsCompressor
+cd crabs-compressor
 mkdir build
 cd build
 cmake ..
@@ -118,13 +116,13 @@ Copy-Item "build\PluginBuilds\crabs_compressor_artefacts\RelWithDebInfo\crabs_co
 ## 📸 Screenshots
 
 ### Interface Preview
-*(Premium 2026 interface with crab-themed branding)*
+*(Premium 2026 interface with Crabs Corp branding)*
 
-### Meter Display
-*(LED-style gain reduction meter)*
+### LED Meter
+*(20-segment LED-style gain reduction meter)*
 
 ### DAW Integration
-*(Cubase project view showing plugin)*
+*(Cubase project view showing the plugin)*
 
 ---
 
@@ -136,7 +134,7 @@ Copy-Item "build\PluginBuilds\crabs_compressor_artefacts\RelWithDebInfo\crabs_co
 
 ### Build Commands
 ```bash
-git clone https://github.com/yourusername/crabs-compressor.git
+git clone https://github.com/crabs-corp/crabs-compressor.git
 cd crabs-compressor
 mkdir build && cd build
 cmake ..
@@ -166,7 +164,7 @@ Email: support@crabscorp.audio
 ## 🎯 Credits
 
 - **Development**: Crabs Corp AI Team
-- **Design**: Premium 2026 Interface
+- **Design**: Premium 2026 Interface with Crab Theme
 - **Audio Processing**: RMS-based compression with lookahead
 
 ---

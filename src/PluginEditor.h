@@ -14,7 +14,7 @@ public:
 private:
     CompressorAudioProcessor& processor;
 
-    // Knob components
+    // Knob components with Crabs Corp theme
     Slider thresholdSlider;
     Slider ratioSlider;
     Slider attackSlider;
@@ -36,6 +36,9 @@ private:
 
     // Meter display
     Rectangle<float> meterBounds;
+
+    // Crabs Corp branding
+    void drawCrabsLogo(Graphics& g, Rectangle<float> bounds);
 
     void updateSliderRanges();
 

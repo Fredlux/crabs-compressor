@@ -1,49 +1,94 @@
-# VST Compressor - Features
+# 🦀 Crabs Corp - Crabs Compressor 2026
 
-## Current Features
+Premium VST3 Compressor  
+*Designed by Crabs Corp • Made for Audio Professionals*
 
-### Audio Processing
+---
+
+## 🎯 Features
+
+### Core Compression
 - **Stereo RMS-based compression** with lookahead (~10 samples)
-- **Adjustable parameters**:
-  - Threshold: -60dB to 0dB
-  - Ratio: 1:1 to 20:1
-  - Attack: 0.1ms to 500ms
-  - Release: 10ms to 2000ms
-  - Makeup Gain: 0dB to 30dB
+- **Adjustable threshold**: -60dB to 0dB
+- **Variable ratio**: 1:1 to 20:1
+- **Precise attack**: 0.1ms to 500ms
+- **Smooth release**: 10ms to 2000ms
+- **Makeup gain**: 0dB to 30dB
 
-### Advanced Features
-- **Auto Make-up Gain**: Automatically calculates optimal output gain based on ratio
-- **Sidechain**: Optional high-pass filter (100Hz default) for de-essing or kick-triggered compression
-- **Gain Reduction Meter**: Real-time visual feedback
+### Advanced Options
+- **Auto Make-up Gain** - Automatic gain compensation based on ratio
+- **Sidechain Filter** - High-pass filter (100Hz default) for kick-triggered compression
+- **Real-time LED-style Meter** - Premium gain reduction display
+- **Parameter Automation** - Full DAW automation support
+- **State Persistence** - Preserves settings across sessions
 
-### UI
-- Clean, minimal design with rotary knobs
-- 5 main control knobs
-- 2 toggle buttons (Auto Make-up, Sidechain)
-- Visual gain reduction meter
-- 800x400 window size
+### Audio Quality
+- **Low latency** design
+- **Zero-sample-accurate** parameters
+- **Dual-precision** processing (float & double)
+- **Sample-rate independent** behavior
 
-## Build Status
-- ✅ Plugin processor with stereo compression
-- ✅ Lookahead implementation
-- ✅ Sidechain filtering
-- ✅ Auto makeup gain
-- ✅ UI with knobs and meters
-- ⏳ Build system (requires JUCE)
+---
 
-## To Build
+## 🎚️ Controls
 
+| Control | Range | Function |
+|---------|-------|----------|
+| **THRESH** | -60→0 dB | Threshold where compression starts |
+| **RATIO** | 1:1→20:1 | Compression ratio |
+| **ATTACK** | 0.1→500 ms | Speed of compression onset |
+| **RELEASE** | 10→2000 ms | Speed of compression release |
+| **MAKEUP** | 0→30 dB | Output gain boost |
+| **AUTO** | Toggle | Auto makeup gain calculation |
+| **SC** | Toggle | Sidechain high-pass filter |
+
+---
+
+## 📦 Installation
+
+### macOS
+1. Copy `crabs_compressor.vst3` to `/Library/Audio/Plug-Ins/VST3/`
+2. Restart Cubase
+
+### Windows
+1. Copy `crabs_compressor.vst3` to `C:\Program Files\VST3\`
+2. Restart Cubase
+
+---
+
+## 🏗️ Build from Source
+
+### Prerequisites
+- **macOS**: Xcode, CMake, JUCE 7
+- **Windows**: Visual Studio 2019+, CMake, JUCE 7
+
+### Build Commands
 ```bash
-cd vst-compressor
+git clone https://github.com/crabs-corp/crabs-compressor.git
+cd crabs-compressor
 mkdir build && cd build
 cmake ..
 cmake --build .
 ```
 
-Then copy `build/PluginBuilds/vst_compressor_artefacts/RelWithDebInfo/vst_compressor.vst3` to your VST3 folder.
+### Output Location
+- **macOS**: `build/PluginBuilds/crabs_compressor_artefacts/RelWithDebInfo/crabs_compressor.vst3`
+- **Windows**: `build\PluginBuilds\crabs_compressor_artefacts\RelWithDebInfo\crabs_compressor.vst3`
 
-## Usage in Cubase
-1. Create audio track
-2. Insert "VST Compressor"
-3. Adjust knobs or use mouse to drag values
-4. Monitor gain reduction meter
+---
+
+## 📄 License
+
+MIT License - See [LICENSE](LICENSE) for details.
+
+---
+
+## 🤝 Support
+
+Created by **Crabs Corp**  
+GitHub: [@crabs-corp](https://github.com/crabs-corp)  
+Email: support@crabscorp.audio
+
+---
+
+*Made with 🦀 for audio professionals worldwide*
