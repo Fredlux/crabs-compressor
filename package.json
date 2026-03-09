@@ -1,0 +1,26 @@
+{
+  "name": "crabs-compressor",
+  "version": "1.0.0",
+  "description": "Premium VST3 Compressor by Crabs Corp",
+  "main": "CMakeLists.txt",
+  "scripts": {
+    "build": "mkdir -p build && cd build && cmake .. && cmake --build .",
+    "install": "cp -r build/PluginBuilds/crabs_compressor_artefacts/RelWithDebInfo/crabs_compressor.vst3 /Library/Audio/Plug-Ins/VST3/",
+    "install-win": "Copy-Item 'build\\\\PluginBuilds\\\\crabs_compressor_artefacts\\\\RelWithDebInfo\\\\crabs_compressor.vst3' 'C:\\\\Program Files\\\\VST3\\\\'"
+  },
+  "keywords": [
+    "vst3",
+    "compressor",
+    "audio-plugin",
+    "crabs-corp"
+  ],
+  "author": "Crabs Corp",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/crabs-compressor.git"
+  },
+  "dependencies": {
+    "juce": "^7.0.0"
+  }
+}
