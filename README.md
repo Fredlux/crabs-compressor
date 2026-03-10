@@ -116,7 +116,7 @@ Copy-Item "build\PluginBuilds\crabs_compressor_artefacts\RelWithDebInfo\crabs_co
 ## 📸 Screenshots
 
 ### Interface Preview
-*(Premium 2026 interface with Crabs Corp branding)*
+*(Premium 2026 interface with crab-themed branding)*
 
 ### LED Meter
 *(20-segment LED-style gain reduction meter)*
